@@ -4,67 +4,102 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NEWS AGENCY</title>
+
 <style>
 body {
-    font-family: Arial, sans-serif;
-    background: #f0f5f0;
-    margin: 0;
-    padding: 15px;
+  font-family: Arial, sans-serif;
+  background: #eaf5ed;
+  margin: 0;
+  padding: 20px;
 }
-header {
-    background: green;
-    color: white;
-    text-align: center;
-    padding: 20px;
-    border-radius: 10px;
+.container {
+  max-width: 400px;
+  margin: 60px auto;
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 3px 12px #aaa;
 }
-.card {
-    background: white;
-    padding: 18px;
-    margin-top: 15px;
-    border-radius: 10px;
-    box-shadow: 0 2px 6px #ccc;
+h2 {
+  text-align: center;
+  color: green;
+}
+input, button {
+  width: 100%;
+  padding: 13px;
+  margin-top: 15px;
+  box-sizing: border-box;
+  border-radius: 7px;
+}
+input {
+  border: 1px solid #aaa;
 }
 button {
-    background: green;
-    color: white;
-    border: none;
-    padding: 12px;
-    border-radius: 6px;
-    width: 100%;
-    margin-top: 10px;
+  background: green;
+  color: white;
+  border: none;
+  font-size: 17px;
+}
+#message {
+  text-align: center;
+  color: red;
+  overflow-wrap: anywhere;
 }
 </style>
 </head>
+
 <body>
 
-<header>
-<h2>NEWS AGENCY</h2>
-<p>Newspaper Management System</p>
-</header>
+<div class="container">
+  <h2>NEWS AGENCY</h2>
+  <h3 style="text-align:center">Admin Login</h3>
 
-<div class="card">
-<h3>வரவேற்கிறோம்</h3>
-<p>Newspaper Agency Management App</p>
+  <input type="email" id="email"
+  placeholder="Email ID">
+
+  <input type="password" id="password"
+  placeholder="Password">
+
+  <button onclick="login()">LOGIN</button>
+
+  <p id="message"></p>
 </div>
 
-<div class="card">
-<h3>Newspaper Details</h3>
-<p>1. Dinamalar</p>
-<p>2. Dinathanthi</p>
-<p>3. Dinakaran</p>
-<p>4. Hindu Tamil</p>
-<p>5. Dinamani</p>
-<p>6. Maalai Malar</p>
-</div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 
-<div class="card">
-<h3>Daily Accounts</h3>
-<button>Paper Arrival</button>
-<button>Sales Details</button>
-<button>Remaining Stock</button>
-<button>Collection Details</button>
-</div>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyClLPJFuitgg7U6T7LP_aWB8XbPObmo2Y",
+  authDomain: "news-agency-bd3ac.firebaseapp.com",
+  projectId: "news-agency-bd3ac",
+  storageBucket: "news-agency-bd3ac.firebasestorage.app",
+  messagingSenderId: "519487572582",
+  appId: "1:519487572582:web:f283e744d6560c0ce0bba7",
+  measurementId: "G-J8LGQVQFKN"
+};
+
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+
+function login() {
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+
+  document.getElementById("message").innerText = "சரிபார்க்கப்படுகிறது...";
+
+  auth.signInWithEmailAndPassword(email, password)
+    .then(() => {
+      document.getElementById("message").style.color = "green";
+      document.getElementById("message").innerText =
+        "Login வெற்றிகரமாக முடிந்தது!";
+    })
+    .catch((error) => {
+      document.getElementById("message").innerText =
+        "Login பிழை: " + error.message;
+    });
+}
+</script>
 
 </body>
 </html>
